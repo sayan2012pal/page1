@@ -1,12 +1,1485 @@
+```html
 <!DOCTYPE html>
-<html >
-<head><title>My web</title>
-    
-    
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Study Hub</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #100b1d;
+    --sidebar: #770000;
+    --card: #211638;
+    --card2: #b63232;
+    --cyan: #8000ff;
+    --text: #ffffff;
+    --muted: #b5a5cc;
+    --border: #f1ab15;
+    --green: #8dffcf;
+    --red: #ff647c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 25px 17px;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--cyan);
+    margin-bottom: 40px;
+}
+
+.logo span {
+    color: white;
+}
+
+.nav-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 25px 10px 10px;
+    letter-spacing: 2px;
+}
+
+.nav-btn {
+    width: 100%;
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    padding: 14px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 5px 0;
+    font-size: 14px;
+    transition: .3s;
+    text-align: left;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: rgba(0,229,255,.12);
+    color: var(--cyan);
+    transform: translateX(4px);
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 250px;
+    padding: 30px 35px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.profile {
+    background: var(--card);
+    padding: 12px 17px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--cyan);
+    font-size: 13px;
+}
+
+/* PAGE ANIMATION */
+
+.page {
+    display: none;
+    animation: fade .35s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 23px;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--cyan);
+}
+
+.card-title {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.card-value {
+    font-size: 29px;
+    font-weight: 800;
+    margin-top: 15px;
+    color: var(--cyan);
+}
+
+.card-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* BOX */
+
+.box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.box h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.box h3 {
+    font-size: 15px;
+}
+
+/* INPUTS */
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    background: #0a1729;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: white;
+    margin: 8px 0;
+    outline: none;
+    font-size: 13px;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--cyan);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+select option {
+    background: var(--card);
+}
+
+/* BUTTONS */
+
+.btn {
+    padding: 11px 17px;
+    background: var(--cyan);
+    border: none;
+    border-radius: 8px;
+    color: #06111e;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+    margin-top: 8px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0,229,255,.2);
+}
+
+.btn-secondary {
+    background: var(--card2);
+    color: var(--cyan);
+    border: 1px solid var(--border);
+}
+
+.btn-danger {
+    background: #46202d;
+    color: var(--red);
+}
+
+/* PROGRESS */
+
+.progress-bg {
+    width: 100%;
+    height: 11px;
+    background: #253650;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 13px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00a9d9, #00f0cf);
+    border-radius: 20px;
+    transition: width .5s;
+}
+
+/* DAILY GOAL */
+
+.goal-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* SUBJECTS */
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.subject-card {
+    background: var(--card2);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: .3s;
+}
+
+.subject-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-4px);
+}
+
+.subject-card h3 {
+    color: var(--cyan);
+    margin-bottom: 10px;
+}
+
+.subject-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 6px 0;
+}
+
+/* LIST ITEMS */
+
+.item {
+    background: var(--card2);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.item-content p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.item-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.small-btn {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 6px;
+    background: #253b55;
+    color: white;
+    cursor: pointer;
+}
+
+.small-btn:hover {
+    background: var(--cyan);
+    color: #06111e;
+}
+
+.completed {
+    color: var(--green);
+}
+
+/* TIMER */
+
+.timer-display {
+    font-size: 75px;
+    font-weight: 800;
+    text-align: center;
+    color: var(--cyan);
+    margin: 30px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.timer-modes {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.timer-mode {
+    background: var(--card2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.timer-mode.active {
+    background: var(--cyan);
+    color: #06111e;
+}
+
+.timer-info {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* NOTES */
+
+.note-content {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* EMPTY MESSAGE */
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width: 950px) {
+    .sidebar {
+        width: 75px;
+        padding: 15px 7px;
+    }
+
+    .logo {
+        font-size: 11px;
+        text-align: center;
+    }
+
+    .nav-btn {
+        justify-content: center;
+        font-size: 0;
+        padding: 13px 5px;
+    }
+
+    .nav-btn span {
+        font-size: 20px;
+    }
+
+    .nav-label {
+        display: none;
+    }
+
+    .main {
+        margin-left: 75px;
+        padding: 20px;
+    }
+
+    .grid,
+    .subject-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .grid,
+    .subject-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .profile {
+        display: none;
+    }
+
+    .timer-display {
+        font-size: 55px;
+    }
+
+    .main {
+        padding: 14px;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>my name is Sayan</h1>
-    <p>this is my first web</p>
-    sayan kuch bhi rakhdo
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">📚 Study<span>Hub</span></div>
+
+    <p class="nav-label">MENU</p>
+
+    <button class="nav-btn active" data-page="dashboard">
+        <span>🏠</span> Dashboard
+    </button>
+
+    <button class="nav-btn" data-page="subjects">
+        <span>📚</span> Subjects
+    </button>
+
+    <button class="nav-btn" data-page="notes">
+        <span>📝</span> My Notes
+    </button>
+
+    <button class="nav-btn" data-page="timer">
+        <span>⏱️</span> Study Timer
+    </button>
+
+    <button class="nav-btn" data-page="progress">
+        <span>📊</span> Progress
+    </button>
+
+</aside>
+
+
+<main class="main">
+
+<header>
+    <div>
+        <h1 id="pageTitle">Dashboard 👋</h1>
+        <p id="currentDate"></p>
+    </div>
+
+    <div class="profile">🎓 Student</div>
+</header>
+
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+    <div class="grid">
+
+        <div class="card">
+            <p class="card-title">📚 Total Subjects</p>
+            <h2 class="card-value" id="totalSubjects">0</h2>
+            <p class="card-sub">Your learning subjects</p>
+        </div>
+
+        <div class="card">
+            <p class="card-title">⏱️ Today's Study Time</p>
+            <h2 class="card-value" id="todayTime">0m</h2>
+            <p class="card-sub">Time spent studying today</p>
+        </div>
+
+        <div class="card">
+            <p class="card-title">📖 Completed Chapters</p>
+            <h2 class="card-value" id="completedChapters">0</h2>
+            <p class="card-sub">Keep learning!</p>
+        </div>
+
+    </div>
+
+    <div class="box">
+
+        <div class="goal-row">
+            <div>
+                <h2>🎯 Daily Study Goal</h2>
+                <p style="color:var(--muted);font-size:13px">
+                    Set your daily study target.
+                </p>
+            </div>
+
+            <button class="btn btn-secondary" id="editGoal">
+                Edit Goal
+            </button>
+        </div>
+
+        <div id="goalEditor" style="display:none">
+            <input type="number" id="goalInput"
+                min="1" max="24" placeholder="Enter hours (e.g. 5)">
+            <button class="btn" id="saveGoal">Save Goal</button>
+        </div>
+
+        <h2 id="goalText" style="margin-top:25px">
+            0 / 5 Hours
+        </h2>
+
+        <div class="progress-bg">
+            <div class="progress-fill" id="goalProgress"></div>
+        </div>
+
+        <p id="goalPercent" style="color:var(--muted);font-size:12px">
+            0% completed
+        </p>
+
+    </div>
+
+    <div class="box">
+        <h2>✨ Welcome to your Study Space</h2>
+
+        <p style="color:var(--muted);line-height:1.8">
+            Plan your studies, manage your subjects, save your notes
+            and track your daily progress.
+            Every minute counts. Keep moving forward!
+        </p>
+    </div>
+
+    <div class="box">
+        <h2>🚀 Quick Actions</h2>
+
+        <button class="btn" onclick="openPage('subjects')">
+            Add Subject
+        </button>
+
+        <button class="btn btn-secondary"
+            onclick="openPage('timer')">
+            Start Studying
+        </button>
+
+        <button class="btn btn-secondary"
+            onclick="openPage('notes')">
+            Write Notes
+        </button>
+    </div>
+
+</section>
+
+
+<!-- SUBJECTS -->
+
+<section class="page" id="subjects">
+
+    <div class="box">
+
+        <h2>📚 Manage Your Subjects</h2>
+
+        <input id="subjectName"
+            placeholder="Enter subject name">
+
+        <button class="btn" id="addSubject">
+            + Add Subject
+        </button>
+
+    </div>
+
+    <div class="box">
+
+        <h2>My Subjects</h2>
+
+        <div class="subject-grid" id="subjectList"></div>
+
+    </div>
+
+</section>
+
+
+<!-- NOTES -->
+
+<section class="page" id="notes">
+
+    <div class="box">
+
+        <h2>📝 Create Study Notes</h2>
+
+        <input id="noteTitle"
+            placeholder="Enter note title">
+
+        <select id="noteSubject">
+            <option value="">Select Subject</option>
+        </select>
+
+        <textarea id="noteText"
+            placeholder="Write your notes here..."></textarea>
+
+        <button class="btn" id="saveNote">
+            Save Note
+        </button>
+
+    </div>
+
+    <div class="box">
+
+        <h2>📖 Saved Notes</h2>
+
+        <div id="notesList"></div>
+
+    </div>
+
+</section>
+
+
+<!-- TIMER -->
+
+<section class="page" id="timer">
+
+    <div class="box">
+
+        <h2 style="text-align:center">
+            ⏱️ Focus Timer
+        </h2>
+
+        <div class="timer-modes">
+
+            <button class="timer-mode active" data-mode="focus">
+                Focus 25 min
+            </button>
+
+            <button class="timer-mode" data-mode="short">
+                Short Break 5 min
+            </button>
+
+            <button class="timer-mode" data-mode="long">
+                Long Break 15 min
+            </button>
+
+        </div>
+
+        <div class="timer-display" id="timerDisplay">
+            25:00
+        </div>
+
+        <div class="timer-buttons">
+
+            <button class="btn" id="startTimer">
+                ▶ Start
+            </button>
+
+            <button class="btn btn-secondary" id="pauseTimer">
+                ⏸ Pause
+            </button>
+
+            <button class="btn btn-secondary" id="resetTimer">
+                ↻ Reset
+            </button>
+
+        </div>
+
+        <p class="timer-info" id="timerInfo">
+            Stay focused. You can do it!
+        </p>
+
+    </div>
+
+    <div class="box">
+
+        <h2>📊 Today's Study Statistics</h2>
+
+        <h2 class="card-value" id="timerToday">
+            0 minutes
+        </h2>
+
+        <p style="color:var(--muted);font-size:13px">
+            Total focus time recorded today.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PROGRESS -->
+
+<section class="page" id="progress">
+
+    <div class="box">
+
+        <h2>📊 Your Learning Progress</h2>
+
+        <h3>Daily Goal Progress</h3>
+
+        <div class="progress-bg">
+            <div class="progress-fill" id="progressGoal"></div>
+        </div>
+
+        <p id="progressGoalText"
+            style="color:var(--muted);font-size:13px">
+            0% completed
+        </p>
+
+        <br>
+
+        <h3>Chapter Completion</h3>
+
+        <div class="progress-bg">
+            <div class="progress-fill" id="chapterProgress"></div>
+        </div>
+
+        <p id="chapterProgressText"
+            style="color:var(--muted);font-size:13px">
+            0% completed
+        </p>
+
+    </div>
+
+    <div class="box">
+
+        <h2>📈 Study Summary</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <p class="card-title">Today's Study Time</p>
+                <h2 class="card-value" id="summaryTime">0m</h2>
+            </div>
+
+            <div class="card">
+                <p class="card-title">Total Chapters</p>
+                <h2 class="card-value" id="summaryChapters">0</h2>
+            </div>
+
+            <div class="card">
+                <p class="card-title">Completed Chapters</p>
+                <h2 class="card-value" id="summaryCompleted">0</h2>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<script>
+
+/* =================================
+   DATA STORAGE
+================================= */
+
+const today = () => new Date().toLocaleDateString('en-CA');
+
+function loadData(key, fallback) {
+    try {
+        const data = JSON.parse(localStorage.getItem(key));
+        return data ?? fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+let subjects = loadData('sh_subjects', []);
+let notes = loadData('sh_notes', []);
+
+let goal = Number(localStorage.getItem('sh_goal')) || 5;
+
+let studyData = loadData('sh_studyData', {
+    date: today(),
+    seconds: 0
+});
+
+if (studyData.date !== today()) {
+    studyData = {
+        date: today(),
+        seconds: 0
+    };
+}
+
+function saveAll() {
+    localStorage.setItem('sh_subjects', JSON.stringify(subjects));
+    localStorage.setItem('sh_notes', JSON.stringify(notes));
+    localStorage.setItem('sh_goal', goal);
+    localStorage.setItem('sh_studyData', JSON.stringify(studyData));
+}
+
+
+/* =================================
+   NAVIGATION
+================================= */
+
+const titles = {
+    dashboard: 'Dashboard 👋',
+    subjects: 'My Subjects 📚',
+    notes: 'My Notes 📝',
+    timer: 'Study Timer ⏱️',
+    progress: 'Study Progress 📊'
+};
+
+function openPage(id) {
+
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('.nav-btn').forEach(button => {
+        button.classList.toggle('active',
+            button.dataset.page === id);
+    });
+
+    document.getElementById('pageTitle').textContent = titles[id];
+
+    if (id === 'subjects') renderSubjects();
+    if (id === 'notes') renderNotes();
+
+    updateDashboard();
+}
+
+document.querySelectorAll('.nav-btn').forEach(button => {
+    button.addEventListener('click', () => {
+        openPage(button.dataset.page);
+    });
+});
+
+
+/* =================================
+   DATE
+================================= */
+
+document.getElementById('currentDate').textContent =
+    new Date().toLocaleDateString('en-US', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+
+
+/* =================================
+   DAILY GOAL
+================================= */
+
+const goalInput = document.getElementById('goalInput');
+const goalEditor = document.getElementById('goalEditor');
+
+document.getElementById('editGoal').onclick = () => {
+    goalEditor.style.display =
+        goalEditor.style.display === 'none' ? 'block' : 'none';
+
+    goalInput.value = goal;
+};
+
+document.getElementById('saveGoal').onclick = () => {
+
+    const value = Number(goalInput.value);
+
+    if (!Number.isInteger(value) || value < 1 || value > 24) {
+        alert('Please enter a goal between 1 and 24 hours.');
+        return;
+    }
+
+    goal = value;
+    saveAll();
+    goalEditor.style.display = 'none';
+
+    updateDashboard();
+};
+
+
+/* =================================
+   SUBJECT MANAGEMENT
+================================= */
+
+const subjectName = document.getElementById('subjectName');
+
+document.getElementById('addSubject').onclick = () => {
+
+    const name = subjectName.value.trim();
+
+    if (!name) {
+        alert('Please enter a subject name.');
+        return;
+    }
+
+    if (subjects.some(s => s.name.toLowerCase() === name.toLowerCase())) {
+        alert('This subject already exists.');
+        return;
+    }
+
+    subjects.push({
+        id: crypto.randomUUID(),
+        name: name,
+        chapters: []
+    });
+
+    subjectName.value = '';
+
+    saveAll();
+    renderSubjects();
+    updateDashboard();
+};
+
+function renderSubjects() {
+
+    const list = document.getElementById('subjectList');
+    list.innerHTML = '';
+
+    if (subjects.length === 0) {
+        list.innerHTML = '<p class="empty">No subjects added yet. Add your first subject!</p>';
+    }
+
+    subjects.forEach(subject => {
+
+        const completed = subject.chapters.filter(c => c.done).length;
+        const total = subject.chapters.length;
+
+        const card = document.createElement('div');
+        card.className = 'subject-card';
+
+        const heading = document.createElement('h3');
+        heading.textContent = '📘 ' + subject.name;
+
+        const count = document.createElement('p');
+        count.textContent = completed + ' / ' + total + ' chapters completed';
+
+        const bar = document.createElement('div');
+        bar.className = 'progress-bg';
+
+        const fill = document.createElement('div');
+        fill.className = 'progress-fill';
+        fill.style.width = (total ? completed / total * 100 : 0) + '%';
+
+        bar.appendChild(fill);
+
+        const chapterInput = document.createElement('input');
+        chapterInput.placeholder = 'Enter chapter name';
+
+        const addButton = document.createElement('button');
+        addButton.className = 'btn';
+        addButton.textContent = '+ Add Chapter';
+
+        addButton.onclick = () => {
+
+            const chapterName = chapterInput.value.trim();
+
+            if (!chapterName) {
+                alert('Enter a chapter name.');
+                return;
+            }
+
+            subject.chapters.push({
+                id: crypto.randomUUID(),
+                name: chapterName,
+                done: false
+            });
+
+            saveAll();
+            renderSubjects();
+            updateDashboard();
+        };
+
+        const chapterList = document.createElement('div');
+
+        subject.chapters.forEach(chapter => {
+
+            const row = document.createElement('div');
+            row.className = 'item';
+
+            const label = document.createElement('span');
+            label.textContent = chapter.name;
+            label.style.cursor = 'pointer';
+
+            if (chapter.done) {
+                label.classList.add('completed');
+            }
+
+            label.onclick = () => {
+                chapter.done = !chapter.done;
+                saveAll();
+                renderSubjects();
+                updateDashboard();
+            };
+
+            const del = document.createElement('button');
+            del.className = 'small-btn';
+            del.textContent = '✕';
+
+            del.onclick = () => {
+                subject.chapters =
+                    subject.chapters.filter(c => c.id !== chapter.id);
+
+                saveAll();
+                renderSubjects();
+                updateDashboard();
+            };
+
+            row.append(label, del);
+            chapterList.appendChild(row);
+        });
+
+        const deleteSubject = document.createElement('button');
+        deleteSubject.className = 'btn btn-danger';
+        deleteSubject.textContent = 'Delete Subject';
+
+        deleteSubject.onclick = () => {
+
+            if (!confirm('Delete this subject and its chapters?')) return;
+
+            subjects = subjects.filter(s => s.id !== subject.id);
+
+            saveAll();
+            renderSubjects();
+            renderNotes();
+            updateDashboard();
+        };
+
+        card.append(
+            heading,
+            count,
+            bar,
+            chapterInput,
+            addButton,
+            chapterList,
+            deleteSubject
+        );
+
+        list.appendChild(card);
+    });
+
+    updateNoteSubjects();
+}
+
+
+/* =================================
+   NOTES MANAGEMENT
+================================= */
+
+function updateNoteSubjects() {
+
+    const select = document.getElementById('noteSubject');
+    const selected = select.value;
+
+    select.innerHTML = '<option value="">Select Subject</option>';
+
+    subjects.forEach(subject => {
+
+        const option = document.createElement('option');
+
+        option.value = subject.id;
+        option.textContent = subject.name;
+
+        select.appendChild(option);
+    });
+
+    if (subjects.some(s => s.id === selected)) {
+        select.value = selected;
+    }
+}
+
+document.getElementById('saveNote').onclick = () => {
+
+    const title = document.getElementById('noteTitle').value.trim();
+    const subjectId = document.getElementById('noteSubject').value;
+    const text = document.getElementById('noteText').value.trim();
+
+    if (!title || !subjectId || !text) {
+        alert('Please enter the title, subject and notes.');
+        return;
+    }
+
+    notes.push({
+        id: crypto.randomUUID(),
+        title,
+        subjectId,
+        text
+    });
+
+    document.getElementById('noteTitle').value = '';
+    document.getElementById('noteText').value = '';
+
+    saveAll();
+    renderNotes();
+
+    alert('Your note has been saved!');
+};
+
+function renderNotes() {
+
+    updateNoteSubjects();
+
+    const list = document.getElementById('notesList');
+    list.innerHTML = '';
+
+    if (notes.length === 0) {
+        list.innerHTML = '<p class="empty">No saved notes yet.</p>';
+        return;
+    }
+
+    notes.forEach(note => {
+
+        const subject = subjects.find(s => s.id === note.subjectId);
+
+        const item = document.createElement('div');
+        item.className = 'item';
+
+        const content = document.createElement('div');
+        content.className = 'item-content';
+
+        const heading = document.createElement('h3');
+        heading.textContent = note.title;
+
+        const category = document.createElement('p');
+        category.textContent = '📚 ' + (subject ? subject.name : 'Unknown Subject');
+
+        const text = document.createElement('p');
+        text.className = 'note-content';
+        text.textContent = note.text;
+
+        content.append(heading, category, text);
+
+        const actions = document.createElement('div');
+        actions.className = 'item-actions';
+
+        const edit = document.createElement('button');
+        edit.className = 'small-btn';
+        edit.textContent = 'Edit';
+
+        edit.onclick = () => {
+
+            const newTitle = prompt('Edit note title:', note.title);
+            if (newTitle === null) return;
+
+            const newText = prompt('Edit note content:', note.text);
+            if (newText === null) return;
+
+            if (!newTitle.trim() || !newText.trim()) {
+                alert('Title and content cannot be empty.');
+                return;
+            }
+
+            note.title = newTitle.trim();
+            note.text = newText.trim();
+
+            saveAll();
+            renderNotes();
+        };
+
+        const del = document.createElement('button');
+        del.className = 'small-btn';
+        del.textContent = 'Delete';
+
+        del.onclick = () => {
+
+            if (!confirm('Delete this note?')) return;
+
+            notes = notes.filter(n => n.id !== note.id);
+
+            saveAll();
+            renderNotes();
+        };
+
+        actions.append(edit, del);
+        item.append(content, actions);
+
+        list.appendChild(item);
+    });
+}
+
+
+/* =================================
+   STUDY TIMER
+================================= */
+
+const modes = {
+    focus: 25 * 60,
+    short: 5 * 60,
+    long: 15 * 60
+};
+
+let currentMode = 'focus';
+let remaining = modes.focus;
+let timerInterval = null;
+let endTime = null;
+
+const timerDisplay = document.getElementById('timerDisplay');
+
+function displayTimer() {
+
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+
+    timerDisplay.textContent =
+        String(minutes).padStart(2, '0') + ':' +
+        String(seconds).padStart(2, '0');
+}
+
+function selectMode(mode) {
+
+    pauseTimer();
+
+    currentMode = mode;
+    remaining = modes[mode];
+
+    document.querySelectorAll('.timer-mode').forEach(button => {
+        button.classList.toggle('active', button.dataset.mode === mode);
+    });
+
+    document.getElementById('timerInfo').textContent =
+        mode === 'focus' ? 'Stay focused. You can do it!' :
+        mode === 'short' ? 'Relax and recharge!' :
+        'Take a longer break.';
+
+    displayTimer();
+}
+
+document.querySelectorAll('.timer-mode').forEach(button => {
+
+    button.onclick = () => {
+        selectMode(button.dataset.mode);
+    };
+
+});
+
+function recordStudy(seconds) {
+
+    if (seconds <= 0) return;
+
+    if (studyData.date !== today()) {
+        studyData = {
+            date: today(),
+            seconds: 0
+        };
+    }
+
+    studyData.seconds += seconds;
+
+    saveAll();
+    updateDashboard();
+}
+
+function startTimer() {
+
+    if (timerInterval) return;
+
+    endTime = Date.now() + remaining * 1000;
+
+    timerInterval = setInterval(() => {
+
+        const previousRemaining = remaining;
+
+        remaining = Math.max(
+            0,
+            Math.ceil((endTime - Date.now()) / 1000)
+        );
+
+        displayTimer();
+
+        if (currentMode === 'focus') {
+            recordStudy(previousRemaining - remaining);
+        }
+
+        if (remaining <= 0) {
+
+            clearInterval(timerInterval);
+            timerInterval = null;
+
+            alert(
+                currentMode === 'focus'
+                ? 'Focus session completed! Great work! 🎉'
+                : 'Break completed! Time to continue!'
+            );
+
+            selectMode(currentMode);
+        }
+
+    }, 250);
+}
+
+function pauseTimer() {
+
+    if (!timerInterval) return;
+
+    clearInterval(timerInterval);
+    timerInterval = null;
+}
+
+function resetTimer() {
+
+    pauseTimer();
+    remaining = modes[currentMode];
+    displayTimer();
+}
+
+document.getElementById('startTimer').onclick = startTimer;
+document.getElementById('pauseTimer').onclick = pauseTimer;
+document.getElementById('resetTimer').onclick = resetTimer;
+
+
+/* =================================
+   DASHBOARD & PROGRESS
+================================= */
+
+function formatTime(seconds) {
+
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+
+    if (hours > 0) {
+        return hours + 'h ' + minutes + 'm';
+    }
+
+    return minutes + 'm';
+}
+
+function updateDashboard() {
+
+    const seconds = studyData.seconds;
+    const totalGoalSeconds = goal * 3600;
+
+    const percentage = Math.min(
+        100,
+        Math.round(seconds / totalGoalSeconds * 100)
+    );
+
+    const totalChapters = subjects.reduce(
+        (sum, s) => sum + s.chapters.length, 0
+    );
+
+    const completed = subjects.reduce(
+        (sum, s) => sum + s.chapters.filter(c => c.done).length, 0
+    );
+
+    document.getElementById('totalSubjects').textContent =
+        subjects.length;
+
+    document.getElementById('todayTime').textContent =
+        formatTime(seconds);
+
+    document.getElementById('completedChapters').textContent =
+        completed;
+
+    document.getElementById('goalText').textContent =
+        formatTime(seconds) + ' / ' + goal + ' Hours';
+
+    document.getElementById('goalProgress').style.width =
+        percentage + '%';
+
+    document.getElementById('goalPercent').textContent =
+        percentage + '% completed';
+
+    document.getElementById('timerToday').textContent =
+        formatTime(seconds);
+
+    document.getElementById('progressGoal').style.width =
+        percentage + '%';
+
+    document.getElementById('progressGoalText').textContent =
+        percentage + '% completed';
+
+    const chapterPercentage = totalChapters
+        ? Math.round(completed / totalChapters * 100)
+        : 0;
+
+    document.getElementById('chapterProgress').style.width =
+        chapterPercentage + '%';
+
+    document.getElementById('chapterProgressText').textContent =
+        chapterPercentage + '% completed';
+
+    document.getElementById('summaryTime').textContent =
+        formatTime(seconds);
+
+    document.getElementById('summaryChapters').textContent =
+        totalChapters;
+
+    document.getElementById('summaryCompleted').textContent =
+        completed;
+}
+
+
+/* =================================
+   INITIAL LOAD
+================================= */
+
+renderSubjects();
+renderNotes();
+displayTimer();
+updateDashboard();
+
+</script>
+
 </body>
 </html>
+```

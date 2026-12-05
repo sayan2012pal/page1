@@ -1,0 +1,707 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Universe | Math Gaming</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f4f5fb;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+header {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #7c3aed;
+}
+
+.profile {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.badge {
+    background: #ede9fe;
+    padding: 10px 15px;
+    border-radius: 12px;
+    color: #7c3aed;
+}
+
+.container {
+    display: flex;
+    min-height: calc(100vh - 75px);
+}
+
+.sidebar {
+    width: 230px;
+    background: #ffffff;
+    padding: 25px 15px;
+    border-right: 1px solid #e2e8f0;
+}
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #64748b;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+main {
+    flex: 1;
+    padding: 35px;
+    overflow: auto;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.card h2 {
+    margin-top: 12px;
+    font-size: 27px;
+    color: #7c3aed;
+}
+
+.section-title {
+    margin: 30px 0 18px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.category {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 23px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category:hover {
+    transform: translateY(-5px);
+    border-color: #a78bfa;
+    box-shadow: 0 8px 20px rgba(124,58,237,0.08);
+}
+
+.category .icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.category p {
+    color: #64748b;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.progress {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.progress div {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #8b5cf6, #38bdf8);
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.game-box {
+    max-width: 650px;
+    margin: 25px auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+}
+
+.question {
+    font-size: 35px;
+    margin: 30px 0;
+    color: #7c3aed;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+    font-size: 20px;
+    text-align: center;
+    outline: none;
+}
+
+input:focus {
+    border-color: #8b5cf6;
+}
+
+.primary {
+    background: linear-gradient(90deg, #8b5cf6, #6366f1);
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+.primary:hover {
+    opacity: 0.85;
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 18px;
+    min-height: 25px;
+}
+
+.timer {
+    color: #d97706;
+    font-size: 20px;
+}
+
+.list-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 18px;
+    margin: 12px 0;
+    border-radius: 12px;
+}
+
+.small {
+    color: #64748b;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+@media(max-width:900px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        padding: 10px;
+    }
+
+    .sidebar button {
+        min-width: 115px;
+        text-align: center;
+        margin: 0 4px;
+    }
+
+    main {
+        padding: 20px 14px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🚀 MATH UNIVERSE</div>
+
+    <div class="profile">
+        <div class="badge">🪙 <span id="coins">0</span></div>
+        <div class="badge">⭐ Level <span id="level">1</span></div>
+    </div>
+</header>
+
+<div class="container">
+
+<aside class="sidebar">
+    <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+    <button onclick="showPage('game',this)">🎮 Play Game</button>
+    <button onclick="showPage('missions',this)">🎯 Missions</button>
+    <button onclick="showPage('achievements',this)">🏆 Achievements</button>
+    <button onclick="showPage('leaderboard',this)">🥇 Leaderboard</button>
+</aside>
+
+<main>
+
+<section id="dashboard" class="page active">
+
+<h1>Welcome to Math Universe! 👋</h1>
+<p class="subtitle">Learn mathematics. Earn points. Become a legend.</p>
+
+<div class="stats">
+
+<div class="card">
+<h3>⭐ TOTAL XP</h3>
+<h2 id="xp">0</h2>
+</div>
+
+<div class="card">
+<h3>🪙 COINS</h3>
+<h2 id="coinStat">0</h2>
+</div>
+
+<div class="card">
+<h3>🔥 QUESTIONS SOLVED</h3>
+<h2 id="solved">0</h2>
+</div>
+
+<div class="card">
+<h3>🏆 CURRENT LEVEL</h3>
+<h2 id="levelStat">1</h2>
+</div>
+
+</div>
+
+<div class="card">
+<h3>YOUR LEVEL PROGRESS</h3>
+<div class="progress">
+<div id="levelProgress"></div>
+</div>
+<p class="small" id="progressText">0 / 100 XP</p>
+</div>
+
+<h2 class="section-title">Choose Your Challenge</h2>
+
+<div class="categories">
+
+<div class="category" onclick="startGame('addition')">
+<div class="icon">➕</div>
+<h3>Addition</h3>
+<p>Easy • Basic calculations</p>
+</div>
+
+<div class="category" onclick="startGame('subtraction')">
+<div class="icon">➖</div>
+<h3>Subtraction</h3>
+<p>Easy • Number challenges</p>
+</div>
+
+<div class="category" onclick="startGame('multiplication')">
+<div class="icon">✖️</div>
+<h3>Multiplication</h3>
+<p>Medium • Fast calculations</p>
+</div>
+
+<div class="category" onclick="startGame('division')">
+<div class="icon">➗</div>
+<h3>Division</h3>
+<p>Medium • Solve correctly</p>
+</div>
+
+<div class="category" onclick="startGame('algebra')">
+<div class="icon">📐</div>
+<h3>Algebra</h3>
+<p>Hard • Find the value of X</p>
+</div>
+
+<div class="category" onclick="startGame('mixed')">
+<div class="icon">🧠</div>
+<h3>Mixed Challenge</h3>
+<p>All operations • Random</p>
+</div>
+
+</div>
+</section>
+
+<section id="game" class="page">
+
+<h1>Math Challenge 🎮</h1>
+<p class="subtitle">Solve the question and earn XP!</p>
+
+<div class="game-box">
+
+<h3 id="gameCategory">Select a category</h3>
+
+<div class="timer">⏱️ <span id="timer">30</span>s</div>
+
+<div class="question" id="question">Ready?</div>
+
+<input type="number" id="answer" placeholder="Enter your answer">
+
+<button class="primary" onclick="checkAnswer()">Submit Answer</button>
+
+<p class="message" id="message"></p>
+
+<button class="primary" onclick="nextQuestion()">Next Question ➜</button>
+
+<p class="small">Correct Answer = +10 XP and +5 Coins</p>
+
+</div>
+</section>
+
+<section id="missions" class="page">
+
+<h1>Daily Missions 🎯</h1>
+<p class="subtitle">Complete missions to earn extra rewards.</p>
+
+<div class="list-item">
+<h3>📚 Solve 5 Questions</h3>
+<p class="small">Reward: 25 Coins</p>
+<p id="mission1">0 / 5 completed</p>
+</div>
+
+<div class="list-item">
+<h3>🔥 Solve 10 Questions</h3>
+<p class="small">Reward: 50 Coins</p>
+<p id="mission2">0 / 10 completed</p>
+</div>
+
+</section>
+
+<section id="achievements" class="page">
+
+<h1>Achievements 🏆</h1>
+<p class="subtitle">Unlock rewards as you improve.</p>
+
+<div class="list-item">
+<h3>🥉 First Step</h3>
+<p class="small">Solve your first question.</p>
+<p id="ach1">🔒 Locked</p>
+</div>
+
+<div class="list-item">
+<h3>🥈 Math Explorer</h3>
+<p class="small">Solve 10 questions.</p>
+<p id="ach2">🔒 Locked</p>
+</div>
+
+<div class="list-item">
+<h3>🥇 Math Master</h3>
+<p class="small">Solve 50 questions.</p>
+<p id="ach3">🔒 Locked</p>
+</div>
+
+<div class="list-item">
+<h3>💎 Math Legend</h3>
+<p class="small">Earn 1000 XP.</p>
+<p id="ach4">🔒 Locked</p>
+</div>
+
+</section>
+
+<section id="leaderboard" class="page">
+
+<h1>Leaderboard 🥇</h1>
+<p class="subtitle">Your personal ranking.</p>
+
+<div class="list-item">
+<h3>🥇 You</h3>
+<p>XP: <span id="leaderXP">0</span></p>
+</div>
+
+<div class="list-item">
+<h3>🥈 Guest Player</h3>
+<p>XP: 850</p>
+</div>
+
+<div class="list-item">
+<h3>🥉 Math Champion</h3>
+<p>XP: 600</p>
+</div>
+
+<p class="small">Guest scores are demonstration data, not live player rankings.</p>
+
+</section>
+
+</main>
+</div>
+
+<script>
+
+let player = JSON.parse(localStorage.getItem("mathPlayer")) || {
+    xp: 0,
+    coins: 0,
+    solved: 0,
+    correct: 0
+};
+
+let correctAnswer = 0;
+let currentCategory = "addition";
+let timerInterval;
+let timeLeft = 30;
+let answered = false;
+
+function showPage(page,button) {
+
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".sidebar button").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    if(button) button.classList.add("active");
+}
+
+function savePlayer() {
+    localStorage.setItem("mathPlayer",JSON.stringify(player));
+    updateDashboard();
+}
+
+function updateDashboard() {
+
+    let level = Math.floor(player.xp / 100) + 1;
+    let progress = player.xp % 100;
+
+    document.getElementById("xp").innerText = player.xp;
+    document.getElementById("coins").innerText = player.coins;
+    document.getElementById("coinStat").innerText = player.coins;
+    document.getElementById("solved").innerText = player.solved;
+
+    document.getElementById("level").innerText = level;
+    document.getElementById("levelStat").innerText = level;
+
+    document.getElementById("levelProgress").style.width = progress + "%";
+    document.getElementById("progressText").innerText = progress + " / 100 XP";
+
+    document.getElementById("leaderXP").innerText = player.xp;
+
+    document.getElementById("mission1").innerText =
+        Math.min(player.solved,5) + " / 5 completed";
+
+    document.getElementById("mission2").innerText =
+        Math.min(player.solved,10) + " / 10 completed";
+
+    document.getElementById("ach1").innerText =
+        player.solved >= 1 ? "✅ Unlocked" : "🔒 Locked";
+
+    document.getElementById("ach2").innerText =
+        player.solved >= 10 ? "✅ Unlocked" : "🔒 Locked";
+
+    document.getElementById("ach3").innerText =
+        player.solved >= 50 ? "✅ Unlocked" : "🔒 Locked";
+
+    document.getElementById("ach4").innerText =
+        player.xp >= 1000 ? "✅ Unlocked" : "🔒 Locked";
+}
+
+function random(min,max) {
+    return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function startGame(category) {
+
+    currentCategory = category;
+
+    showPage("game",document.querySelectorAll(".sidebar button")[1]);
+
+    document.getElementById("gameCategory").innerText =
+        category.toUpperCase() + " CHALLENGE";
+
+    nextQuestion();
+}
+
+function nextQuestion() {
+
+    clearInterval(timerInterval);
+
+    answered = false;
+    timeLeft = 30;
+
+    document.getElementById("timer").innerText = timeLeft;
+    document.getElementById("answer").value = "";
+    document.getElementById("message").innerText = "";
+
+    let a = random(1,20);
+    let b = random(1,20);
+
+    let type = currentCategory;
+
+    if(type === "mixed") {
+        type = ["addition","subtraction","multiplication","division","algebra"][random(0,4)];
+    }
+
+    if(type === "addition") {
+        correctAnswer = a+b;
+        document.getElementById("question").innerText = `${a} + ${b} = ?`;
+    }
+
+    else if(type === "subtraction") {
+        if(a<b) [a,b] = [b,a];
+        correctAnswer = a-b;
+        document.getElementById("question").innerText = `${a} - ${b} = ?`;
+    }
+
+    else if(type === "multiplication") {
+        correctAnswer = a*b;
+        document.getElementById("question").innerText = `${a} × ${b} = ?`;
+    }
+
+    else if(type === "division") {
+        correctAnswer = a;
+        document.getElementById("question").innerText = `${a*b} ÷ ${b} = ?`;
+    }
+
+    else if(type === "algebra") {
+        let x = random(1,20);
+        let n = random(1,20);
+        correctAnswer = x;
+        document.getElementById("question").innerText = `x + ${n} = ${x+n}. Find x`;
+    }
+
+    startTimer();
+}
+
+function startTimer() {
+
+    timerInterval = setInterval(() => {
+
+        timeLeft--;
+
+        document.getElementById("timer").innerText = timeLeft;
+
+        if(timeLeft <= 0) {
+            clearInterval(timerInterval);
+            answered = true;
+            document.getElementById("message").innerText =
+                "⏰ Time's up! Try another question.";
+        }
+
+    },1000);
+}
+
+function checkAnswer() {
+
+    if(answered) return;
+
+    let answer = document.getElementById("answer").value;
+
+    if(answer.trim() === "") {
+        document.getElementById("message").innerText =
+            "Please enter an answer!";
+        return;
+    }
+
+    answered = true;
+    clearInterval(timerInterval);
+
+    player.solved++;
+
+    if(Number(answer) === correctAnswer) {
+
+        player.correct++;
+        player.xp += 10;
+        player.coins += 5;
+
+        document.getElementById("message").innerText =
+            "🎉 CORRECT! +10 XP and +5 Coins!";
+
+    } else {
+
+        document.getElementById("message").innerText =
+            "❌ Wrong Answer! Correct answer: " + correctAnswer;
+
+    }
+
+    savePlayer();
+}
+
+document.getElementById("answer").addEventListener("keydown",function(e) {
+    if(e.key === "Enter") checkAnswer();
+});
+
+updateDashboard();
+
+</script>
+
+</body>
+</html>
+```
