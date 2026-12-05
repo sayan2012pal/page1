@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative World</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fff176, #ff80ab, #80deea);
+    color: #333;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 45px 20px;
+    background: linear-gradient(90deg, #ff4081, #ff9800, #ffeb3b);
+    color: white;
+}
+
+header h1 {
+    font-size: 55px;
+    letter-spacing: 4px;
+    text-shadow: 3px 3px 5px #555;
+}
+
+header p {
+    font-size: 18px;
+    margin-top: 12px;
+}
+
+/* Main Section */
+.container {
+    padding: 40px 6%;
+    text-align: center;
+}
+
+.container h2 {
+    font-size: 32px;
+    color: #7b1fa2;
+    margin-bottom: 30px;
+}
+
+/* Image Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 18px;
+    color: #e91e63;
+    font-size: 22px;
+}
+
+/* Footer */
+footer {
+    background: #7b1fa2;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎨 CREATIVE WORLD</h1>
+    <p>Imagine • Create • Inspire</p>
+</header>
+
+<div class="container">
+
+    <h2>✨ Explore The World of Art & Craft ✨</h2>
+
+    <div class="gallery">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600" alt="Painting">
+            <h3>🎨 Beautiful Painting</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=600" alt="Art and Craft">
+            <h3>✂️ Creative Crafts</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=600" alt="Colourful Art">
+            <h3>🌈 Colourful Art</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600" alt="Creative Drawing">
+            <h3>🖌️ Creative Drawing</h3>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Creative World | Made with ❤️ and Creativity</p>
+</footer>
+
+</body>
+</html>
